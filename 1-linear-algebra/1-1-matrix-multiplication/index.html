@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="연습문제로 배우는 행렬 곱셈의 직관. 개인 학습 진도와 메모를 기록하는 Matrix Multiplication Study Lab.">
+<meta name="theme-color" content="#122c46">
+<title>Matrix Multiplication · Study Lab</title>
+<link rel="stylesheet" href="../../vendor/katex/katex.min.css">
+<link rel="stylesheet" href="styles.css">
+<script defer src="../../vendor/katex/katex.min.js"></script>
+<script defer src="curriculum.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><div class="logo" aria-hidden="true">∑</div><div><strong>Study Lab</strong><small>MATRIX MULTIPLICATION</small></div></div>
+  <button id="sidebar-toggle" class="icon-btn" aria-label="목차 접기" aria-controls="sidebar" aria-expanded="true" title="목차 접기"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16"/></svg></button>
+  <div class="top-spacer"></div><div class="top-progress"><span id="top-count">0 / 6 완료</span><span id="top-percent">0%</span></div>
+  <button class="primary" id="resume">이어서 학습</button>
+</header>
+<div class="workspace" id="workspace">
+  <aside id="sidebar" aria-label="커리큘럼 목차">
+    <div class="sidebar-content">
+      <div class="eyebrow">CURRICULUM</div>
+      <h2>행렬 곱셈의 직관</h2><p class="muted side-description">내적에서 행·열 연산까지</p>
+      <section class="progress-card" aria-label="전체 학습 진행률">
+        <div class="progress-heading"><strong>나의 진행률</strong><strong id="sidebar-percent">0%</strong></div>
+        <div class="progress-track" id="progress-track" role="progressbar" aria-label="학습 진행률" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="progress-fill"></div></div>
+        <p id="sidebar-count">0 / 6개 학습 완료</p>
+      </section>
+      <div class="side-label">학습 단원 <span id="lesson-count">6</span></div>
+      <nav id="nav" aria-label="학습 단원"></nav>
+      <div class="side-footer"><div class="eyebrow">LEARNING DATA</div><p>진도와 메모는 이 브라우저에 자동 저장됩니다.</p><div class="data-actions"><button id="export">내보내기</button><button id="import">불러오기</button></div><input type="file" id="import-file" accept=".json,application/json" hidden><p class="small">다른 기기에서는 JSON 백업을 불러오세요.</p><div id="save-status" role="status">자동 저장 준비 완료</div></div>
+    </div>
+  </aside>
+  <div id="resize-handle" role="separator" aria-label="목차 너비 조절" aria-orientation="vertical" tabindex="0" aria-valuemin="0" aria-valuemax="500" aria-valuenow="280" title="드래그하여 조절 · 더블클릭하여 기본 너비로 복원"><span></span></div>
+  <button id="backdrop" aria-label="목차 닫기" hidden></button>
+  <main id="main" tabindex="-1">
+    <div class="content-wrap">
+      <section class="hero">
+        <div class="eyebrow">개인 학습 노트 <span class="bullet">·</span> <span id="hero-count">6개 단원</span></div>
+        <h1>Matrix Multiplication<span>행렬 곱셈의 직관</span></h1>
+        <p>내적을 나열하고, 계산 단위를 벡터로 확장한다.<br>행과 열의 선형결합에서 기본 연산의 원리를 발견하는 커리큘럼.</p>
+        <div class="hero-tags"><span>Exercise</span><span>Solution</span><span>Def. / Thm.</span><span>Proof</span></div>
+      </section>
+      <section class="roadmap" aria-label="학습 흐름"><span class="eyebrow">학습 흐름</span><div class="flow"><span>내적</span><b>·</b><span>행·열 압축</span><b>·</b><span>세 관점 통합</span><b>·</b><span>기본 연산</span><b>·</b><span>Row space</span></div><p>헷갈렸던 핵심: 스칼라 내적 형식을 그대로 유지하면서 계산의 단위를 벡터로 바꾸는 이유.</p></section>
+      <div class="toolbar" aria-label="학습 보기 옵션">
+        <div class="filters" role="group" aria-label="단원 필터"><button id="filter-all" class="active" aria-pressed="true">전체 단원</button><button id="filter-incomplete" aria-pressed="false">미완료 단원</button></div>
+        <div class="fold-actions"><button id="expand-all">풀이·증명 모두 펼치기</button><button id="collapse-all">모두 접기</button></div>
+      </div>
+      <section id="cards" aria-label="학습 콘텐츠"></section>
+      <footer class="main-footer">Study Lab <span>·</span> Matrix Multiplication <span>·</span> 연습문제에서 정리와 증명으로</footer>
+    </div>
+  </main>
+</div>
+<div id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
