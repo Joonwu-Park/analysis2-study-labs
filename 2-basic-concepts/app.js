@@ -29,6 +29,24 @@
   }
   try { state=normalize(JSON.parse(localStorage.getItem(KEY)||"null")); } catch(e) { storageAvailable=false; }
   activeId=state.last;
+  // Folder state is independent from lesson progress and existing backups.
+  const navGroups=config.curriculumGroups||[];
+  const groupById=new Map(), groupPathByLesson=new Map();
+  function collectGroups(groups,ancestors=[]){
+    for(const g of groups){
+      groupById.set(g.id,g);
+      const path=[...ancestors,g.id];
+      if(g.children)collectGroups(g.children,path);
+      else for(const id of g.lessonIds||[])groupPathByLesson.set(id,path);
+    }
+  }
+  collectGroups(navGroups);
+  function groupLessons(g){return g.children?g.children.flatMap(groupLessons):(g.lessonIds||[]).map(id=>lessons.find(l=>l.id===id)).filter(Boolean);}
+  const NAV_KEY=KEY+":folders";
+  let openGroups=new Set(groupPathByLesson.get(activeId)||[]);
+  try{const saved=JSON.parse(localStorage.getItem(NAV_KEY)||"null");if(Array.isArray(saved))openGroups=new Set(saved.filter(id=>groupById.has(id)));}catch(e){}
+  function saveFolders(){try{localStorage.setItem(NAV_KEY,JSON.stringify([...openGroups]));}catch(e){}}
+  function revealLesson(id){let changed=false;for(const gid of groupPathByLesson.get(id)||[]){if(!openGroups.has(gid)){openGroups.add(gid);changed=true;}}if(changed){saveFolders();renderNav();}}
   function save() {
     try { localStorage.setItem(KEY,JSON.stringify(state)); storageAvailable=true; $("save-status").textContent="자동 저장 완료"; }
     catch(e){ storageAvailable=false; $("save-status").textContent="저장 불가 · JSON 백업을 내보내세요"; }
@@ -74,21 +92,73 @@
     $("lesson-count").textContent=currentLessons().length;
     $("hero-count").textContent=total+"개 단원";
   }
-  function renderNav() {
-    const nav=$("nav");nav.replaceChildren();
-    currentLessons().forEach(l=>{
-      const index=lessons.indexOf(l)+1, done=!!state.completed[l.id];
-      const btn=el("button","nav-item"+(l.id===activeId?" active":"")+(done?" complete":""));
-      btn.dataset.id=l.id;btn.setAttribute("aria-label",index+". "+l.title+(done?" (완료)":" (미완료)"));
-      if(l.id===activeId)btn.setAttribute("aria-current","location");
-      btn.append(el("span","number",String(index).padStart(2,"0")),el("span","nav-title",l.title),el("span","nav-check",done?"✓":""));
-      btn.addEventListener("click",()=>jump(l.id));const row=el("div","basic-nav-row");const cb=el("input");cb.type="checkbox";cb.checked=done;cb.setAttribute("aria-label",l.title+" 학습 완료");cb.addEventListener("change",()=>{state.completed[l.id]=cb.checked;save();renderCards();renderNav();updateProgress();});row.append(btn,cb);nav.append(row);
-    });
-    if(!nav.children.length)nav.append(el("p","muted",lessons.length?"모든 단원을 완료했어요.":"아직 학습 단원이 없습니다."));
+  function lessonRow(l){
+    const index=lessons.indexOf(l)+1,done=!!state.completed[l.id];
+    const btn=el("button","nav-item"+(l.id===activeId?" active":"")+(done?" complete":""));
+    btn.type="button";btn.dataset.id=l.id;
+    btn.setAttribute("aria-label",index+". "+l.title+(done?" (완료)":" (미완료)"));
+    if(l.id===activeId)btn.setAttribute("aria-current","location");
+    btn.append(el("span","number",String(index).padStart(2,"0")),el("span","nav-title",l.title));
+    btn.addEventListener("click",()=>jump(l.id));
+    const row=el("div","basic-nav-row");const cb=el("input");
+    cb.type="checkbox";cb.checked=done;cb.setAttribute("aria-label",l.title+" 학습 완료");
+    cb.addEventListener("change",()=>{state.completed[l.id]=cb.checked;save();renderCards();renderNav();updateProgress();});
+    row.append(btn,cb);return row;
+  }
+  function renderNav(){
+    const nav=$("nav"),side=$("sidebar").querySelector(".sidebar-content");
+    const scroll=side.scrollTop,focused=document.activeElement?.dataset?.folderToggle;
+    nav.replaceChildren();
+    const visible=new Set(currentLessons().map(l=>l.id));
+    if(!visible.size){nav.append(el("p","muted",lessons.length?"모든 단원을 완료했어요.":"아직 학습 단원이 없습니다."));return;}
+    const tools=el("div","folder-tools");
+    for(const [label,open] of [["모두 펼치기",true],["모두 접기",false]]){
+      const b=el("button","",label);b.type="button";
+      b.addEventListener("click",()=>{openGroups=new Set(open?[...groupById.keys()]:[]);saveFolders();renderNav();});
+      tools.append(b);
+    }
+    nav.append(tools,el("p","folder-help","폴더별로 순서대로 · 다른 폴더는 자유롭게 이동"));
+    function renderGroup(g,level){
+      const all=groupLessons(g), available=all.filter(l=>visible.has(l.id));
+      if(!available.length)return null;
+      const open=openGroups.has(g.id),done=all.filter(l=>state.completed[l.id]).length;
+      const wrap=el("section","curriculum-folder"+(level?" subfolder":" rootfolder"));
+      wrap.dataset.groupId=g.id;wrap.classList.toggle("has-active",all.some(l=>l.id===activeId));
+      const head=el("div","folder-head"),toggle=el("button","folder-toggle");
+      toggle.type="button";toggle.dataset.folderToggle=g.id;
+      toggle.setAttribute("aria-expanded",String(open));toggle.setAttribute("aria-controls","folder-"+g.id);
+      toggle.append(el("span","folder-chevron",open?"▾":"▸"));
+      const label=el("span","folder-label");
+      label.append(el("span","folder-title",g.title),el("span","folder-meta",String(lessons.indexOf(all[0])+1).padStart(2,"0")+"–"+String(lessons.indexOf(all[all.length-1])+1).padStart(2,"0")+" · "+done+"/"+all.length+" 완료"));
+      toggle.append(label);
+      toggle.addEventListener("click",()=>{if(openGroups.has(g.id))openGroups.delete(g.id);else openGroups.add(g.id);saveFolders();renderNav();});
+      const start=el("button","folder-start",done===all.length?"복습":"시작");
+      start.type="button";start.setAttribute("aria-label",g.title+" "+(done===all.length?"복습":"첫 미완료 문제 시작"));
+      start.addEventListener("click",()=>jump((all.find(l=>!state.completed[l.id])||all[0]).id));
+      head.append(toggle,start);wrap.append(head);
+      const body=el("div","folder-body");body.id="folder-"+g.id;body.hidden=!open;
+      if(g.children){for(const child of g.children){const node=renderGroup(child,level+1);if(node)body.append(node);}}
+      else{
+        if(g.note)body.append(el("p","folder-note",g.note));
+        if(g.requires?.length){
+          const deps=el("div","folder-deps");deps.append(el("span","", "선행 개념 · 이미 알면 생략"));
+          for(const id of g.requires){const req=groupById.get(id);if(!req)continue;const b=el("button","",req.title);b.type="button";b.addEventListener("click",()=>jump((groupLessons(req).find(l=>!state.completed[l.id])||groupLessons(req)[0]).id));deps.append(b);}
+          body.append(deps);
+        }
+        for(const l of available)body.append(lessonRow(l));
+      }
+      wrap.append(body);return wrap;
+    }
+    for(const g of navGroups){const node=renderGroup(g,0);if(node)nav.append(node);}
+    for(const l of currentLessons())if(!groupPathByLesson.has(l.id))nav.append(lessonRow(l));
+    side.scrollTop=scroll;
+    if(focused){const b=[...nav.querySelectorAll("[data-folder-toggle]")].find(n=>n.dataset.folderToggle===focused);if(b)b.focus({preventScroll:true});}
   }
   function setActive(id,persist=true) {
     if(!validId(id))return;
     activeId=id;
+    const path=groupPathByLesson.get(id)||[];
+    for(const node of $("nav").querySelectorAll("[data-group-id]"))node.classList.toggle("has-active",path.includes(node.dataset.groupId));
     if(persist && state.last!==id){state.last=id;save();}
     for(const btn of $("nav").querySelectorAll(".nav-item")){
       const selected=btn.dataset.id===id;btn.classList.toggle("active",selected);
@@ -175,7 +245,7 @@
   function jump(id,closeDrawer=true) {
     if(!validId(id))return;
     if(!currentLessons().some(l=>l.id===id))setFilter("all",false);
-    setActive(id);state.last=id;save();
+    setActive(id);revealLesson(id);state.last=id;save();
     programmaticUntil=performance.now()+450;
     const target=$("lesson-"+id);
     if(target)target.scrollIntoView({block:"start",behavior:"instant"});

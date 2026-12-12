@@ -16,7 +16,7 @@ window.STUDY_LAB = {
     "36–38 Determinant",
     "39–40 추가 강의"
   ],
-  "insight": "기초 Drill로 기술 하나씩 연습한 뒤 기존 종합 문제로 연결한다. 이미 아는 문제는 빠르게 확인하고 넘어가자. 기존 완료 기록은 유지된다.",
+  "insight": "폴더 안에서는 번호 순서대로 진행하고, 폴더 사이는 필요한 선행 개념을 알고 있다면 자유롭게 이동하세요. 선형대수·미분·고정점·행렬식의 독립적인 경로를 활용하세요. 각 폴더의 시작 버튼은 첫 미완료 문제로 이동합니다.",
   "relatedSites": [
     {
       "label": "전체 Study Lab 목록",
@@ -479,6 +479,272 @@ window.STUDY_LAB = {
       "theory": "**Rudin Thm. 9.42**\n\\(\\varphi_t\\in R(\\alpha)\\)이고 \\(D_2\\varphi(x,t)\\)가 \\(t=s\\)에서 \\(x\\)에 대해 균일하게 연속적으로 접근하는 조건 아래\n\\[F(t)=\\int_a^b\\varphi(x,t)\\,d\\alpha(x)\\]\n에 대해\n\\[F'(s)=\\int_a^b D_2\\varphi(x,s)\\,d\\alpha(x).\\]\n\\(\\alpha\\)는 증가함수이고 \\(s\\)는 매개변수 구간의 내부점이다.",
       "proof": "**1. 차분몫을 적분 안으로 넣는다.**\n\\[\\frac{F(h)-F(0)}h=\\int_0^1\\frac{\\varphi(x,h)-\\varphi(x,0)}h\\,dx.\\]\n**2. MVT와 균등수렴**\n각 \\(x\\)에 대해 0과 \\(h\\) 사이의 \\(\\theta_x\\)가 존재한다.\n\\[\\frac{\\varphi(x,h)-\\varphi(x,0)}h=x^2e^{\\theta_x x}.\\]\n\\[\\begin{aligned}\\sup_{0\\le x\\le1}|x^2e^{\\theta_x x}-x^2|&\\le e^{|h|}-1\\\\&\\to0.\\end{aligned}\\]\n**3. 적분과 극한의 교환**\n\\[\\begin{aligned}F'(0)&=\\lim_{h\\to0}\\int_0^1\\frac{\\varphi(x,h)-\\varphi(x,0)}h\\,dx\\\\&=\\int_0^1x^2\\,dx=\\frac13.\\end{aligned}\\]",
       "key": "점별 편미분 존재만으로 교환할 수는 없다. 균일성 또는 충분한 연속성 조건을 확인한다."
+    }
+  ],
+  "curriculumGroups": [
+    {
+      "id": "linear-algebra",
+      "title": "A. 선형대수",
+      "children": [
+        {
+          "id": "linear-representation",
+          "title": "선형변환과 행렬",
+          "lessonIds": [
+            "span",
+            "linear-map",
+            "composition"
+          ],
+          "requires": [],
+          "note": "선형결합 → 기저 → 행렬 → 합성"
+        },
+        {
+          "id": "kernel-inverse",
+          "title": "Kernel · Range · 가역성",
+          "lessonIds": [
+            "kernel-range",
+            "invertibility"
+          ],
+          "requires": [
+            "linear-representation"
+          ],
+          "note": "Kernel과 Range를 구한 뒤 단사·전사·가역성 판정"
+        },
+        {
+          "id": "operator-norm",
+          "title": "내적과 Operator norm",
+          "lessonIds": [
+            "norm"
+          ],
+          "requires": [],
+          "note": "내적과 Cauchy–Schwarz를 알면 바로 시작"
+        }
+      ]
+    },
+    {
+      "id": "analysis-prep",
+      "title": "B. 미분 준비",
+      "children": [
+        {
+          "id": "domain-geometry",
+          "title": "열린집합 · 볼록성 · 연결성",
+          "lessonIds": [
+            "open-convex"
+          ],
+          "requires": [],
+          "note": "선형대수와 독립적으로 복습 가능"
+        },
+        {
+          "id": "invertible-operators",
+          "title": "가역 연산자의 열린성",
+          "lessonIds": [
+            "operator-continuity"
+          ],
+          "requires": [
+            "kernel-inverse",
+            "operator-norm"
+          ],
+          "note": "가역성 및 operator norm 부등식 활용"
+        }
+      ]
+    },
+    {
+      "id": "differentiation",
+      "title": "C. 다변수 미분",
+      "children": [
+        {
+          "id": "derivative-definition",
+          "title": "편미분과 미분의 정의",
+          "lessonIds": [
+            "partial",
+            "foundation-drill-06",
+            "foundation-drill-07",
+            "foundation-drill-08",
+            "derivative"
+          ],
+          "requires": [
+            "linear-representation"
+          ],
+          "note": "편미분 → 선형항 → 오차 추정 → 미분가능성"
+        },
+        {
+          "id": "jacobian-criteria",
+          "title": "Jacobian · Gradient · C¹",
+          "lessonIds": [
+            "jacobian",
+            "foundation-drill-10",
+            "c1"
+          ],
+          "requires": [
+            "derivative-definition"
+          ],
+          "note": "도함수 행렬 → 방향미분 → 미분가능성 반례"
+        },
+        {
+          "id": "chain-rule",
+          "title": "Chain rule과 직선 제한",
+          "lessonIds": [
+            "chain"
+          ],
+          "requires": [
+            "jacobian-criteria"
+          ],
+          "note": "합성의 도함수 계산"
+        },
+        {
+          "id": "coordinate-mvt",
+          "title": "좌표 경로와 MVT",
+          "lessonIds": [
+            "foundation-drill-15",
+            "mvt",
+            "foundation-drill-16"
+          ],
+          "requires": [],
+          "note": "편미분과 일변수 평균값정리를 알면 바로 시작"
+        },
+        {
+          "id": "zero-derivative",
+          "title": "영도함수 · 극값 · 연결성",
+          "lessonIds": [
+            "foundation-drill-17",
+            "extremum-constant"
+          ],
+          "requires": [
+            "chain-rule",
+            "domain-geometry"
+          ],
+          "note": "볼록한 경우 → 연결 열린집합으로 일반화"
+        }
+      ]
+    },
+    {
+      "id": "local-theorems",
+      "title": "D. 고정점과 국소 정리",
+      "children": [
+        {
+          "id": "fixed-points",
+          "title": "고정점과 Compactness",
+          "lessonIds": [
+            "fixed-point",
+            "foundation-drill-19",
+            "foundation-drill-20"
+          ],
+          "requires": [],
+          "note": "고정점 → 거리 감소 반례 → 최소값 논증; 일변수 MVT·compactness 복습"
+        },
+        {
+          "id": "inverse-theorem",
+          "title": "역함수 정리 · 국소 단사성",
+          "lessonIds": [
+            "foundation-drill-21",
+            "inverse",
+            "foundation-drill-22",
+            "local-global"
+          ],
+          "requires": [
+            "kernel-inverse",
+            "jacobian-criteria"
+          ],
+          "note": "가정 판정 → 역함수 미분 → 특이점 → 전역 반례"
+        },
+        {
+          "id": "implicit-theorem",
+          "title": "음함수 정리",
+          "lessonIds": [
+            "implicit",
+            "foundation-drill-25"
+          ],
+          "requires": [
+            "inverse-theorem",
+            "chain-rule"
+          ],
+          "note": "한 입력 음함수 → 여러 입력에 대한 편미분"
+        }
+      ]
+    },
+    {
+      "id": "rank",
+      "title": "E. Rank와 Projection",
+      "children": [
+        {
+          "id": "nonlinear-rank",
+          "title": "Jacobian의 Rank와 함수의 Range",
+          "lessonIds": [
+            "foundation-drill-26"
+          ],
+          "requires": [
+            "kernel-inverse",
+            "jacobian-criteria"
+          ],
+          "note": "미분의 rank와 비선형 치역을 구분"
+        },
+        {
+          "id": "projection-rank-nullity",
+          "title": "Projection · Rank–Nullity",
+          "lessonIds": [
+            "projection",
+            "foundation-drill-27"
+          ],
+          "requires": [
+            "kernel-inverse"
+          ],
+          "note": "선형대수만으로 시작 가능: 사영 → 직합 분해"
+        },
+        {
+          "id": "constant-rank",
+          "title": "Rank Theorem과 국소 좌표",
+          "lessonIds": [
+            "rank-theorem"
+          ],
+          "requires": [
+            "nonlinear-rank",
+            "inverse-theorem"
+          ],
+          "note": "일정한 rank와 국소 좌표 표현"
+        }
+      ]
+    },
+    {
+      "id": "determinants",
+      "title": "F. Determinant",
+      "children": [
+        {
+          "id": "det-expansion",
+          "title": "행렬식의 열별 전개와 응용",
+          "lessonIds": [
+            "determinant",
+            "det-applications",
+            "foundation-drill-29"
+          ],
+          "requires": [
+            "linear-representation"
+          ],
+          "note": "Multilinearity → 변화율·rank-one → 일반 공식; 기본 극한 필요"
+        }
+      ]
+    },
+    {
+      "id": "additional-topics",
+      "title": "G. 추가 강의 범위",
+      "children": [
+        {
+          "id": "higher-partials",
+          "title": "고계편미분",
+          "lessonIds": [
+            "higher-derivatives"
+          ],
+          "requires": [],
+          "note": "기본 편미분과 일변수 미분법을 알면 바로 시작"
+        },
+        {
+          "id": "differentiate-integral",
+          "title": "적분과 미분의 교환",
+          "lessonIds": [
+            "integral-differentiation"
+          ],
+          "requires": [],
+          "note": "일변수 적분·MVT·균등연속성/균등수렴 복습"
+        }
+      ]
     }
   ]
 };

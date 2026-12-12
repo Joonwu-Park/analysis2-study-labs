@@ -30,3 +30,19 @@ button:disabled{cursor:default;opacity:.48;background:#f2f5f8;color:#8b98a5;bord
 .lab-return{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:14px 18px;border:1px solid #d5e3f1;background:#f0f5fa;border-radius:10px;font-size:14px;color:#48647b;margin:14px 0}
 
 .basic-nav-row{display:flex;align-items:center;gap:6px}.basic-nav-row .nav-item{flex:1;min-width:0}.basic-nav-row input{width:19px;height:19px;flex:none;accent-color:var(--blue);cursor:pointer}.basic-fold-tools{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.basic-fold-tools button{font:inherit;font-size:.85rem;border:1px solid var(--line);border-radius:6px;background:white;padding:6px 10px;color:var(--blue);cursor:pointer}
+
+/* Dependency-based curriculum folders; original lesson layout stays unchanged. */
+.folder-tools{display:flex;gap:5px;margin:0 0 5px}.folder-tools button{flex:1;padding:6px 4px;font-size:11px}
+.folder-help{font-size:11px;line-height:1.5;color:var(--muted);margin:5px 2px 12px}
+.curriculum-folder{min-width:0;margin:0 0 6px}.folder-head{display:flex;align-items:center;gap:3px;min-width:0;border-radius:8px;background:#eaf0f5;border:1px solid #dce4eb}
+.folder-toggle{display:flex;align-items:flex-start;flex:1;gap:6px;min-width:0;text-align:left;background:transparent;border:0;border-radius:7px;padding:9px 5px 9px 7px;line-height:1.35}
+.folder-chevron{flex:0 0 12px;font-size:14px;color:#486a88}.folder-label{display:flex;flex-direction:column;gap:3px;min-width:0}
+.folder-title{font-size:13px;font-weight:750;overflow-wrap:anywhere}.folder-meta{font-size:10px;font-weight:500;color:var(--muted);font-variant-numeric:tabular-nums}
+.folder-start{flex:none;font-size:11px;padding:6px 5px;margin-right:4px;color:var(--blue);background:white;border-radius:6px}
+.folder-body{margin:5px 0 5px 6px;padding-left:7px;border-left:1px solid #cfdce7;min-width:0}.folder-body[hidden]{display:none}
+.subfolder .folder-head{background:#f3f6f9;border-color:#e1e7ed}.curriculum-folder.has-active>.folder-head{border-color:#9bb9d3;background:#e0edf7}
+.folder-note{font-size:11px;line-height:1.5;color:var(--muted);margin:6px 2px}
+.folder-deps{display:flex;flex-direction:column;gap:3px;margin:5px 2px 7px;color:var(--muted);font-size:10px}
+.folder-deps button{background:transparent;border:0;padding:2px 0;text-align:left;color:var(--blue);font-size:11px;text-decoration:underline;text-underline-offset:2px;overflow-wrap:anywhere}
+.folder-body .basic-nav-row{gap:4px}.folder-body .nav-item{grid-template-columns:22px minmax(0,1fr);gap:5px;padding:7px 3px;min-height:38px;margin-bottom:1px}
+.folder-body .nav-title{font-size:12px;font-weight:600}.folder-body .nav-item .number{font-size:11px}.folder-body .basic-nav-row input{width:17px;height:17px;margin:0 3px 0 0}
